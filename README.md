@@ -1,36 +1,174 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PixelForge - AI Headshot Generator
 
-## Getting Started
+Transform your photos into stunning professional headshots with AI. Built with Next.js 16, Tailwind CSS 4, and the PixelForge design system.
 
-First, run the development server:
+## ✨ Features
+
+- 🎨 **Professional Headshots** - Transform casual photos into polished, LinkedIn-ready headshots
+- 🎯 **Multiple Style Presets** - LinkedIn Professional, Creative Pro, Corporate Executive, and more
+- 🚀 **Modern Stack** - Next.js 16 + Tailwind CSS 4 + TypeScript
+- 🎭 **Beautiful UI** - Custom design system with gradients, animations, and glassmorphism
+- 📱 **Fully Responsive** - Optimized for mobile, tablet, and desktop
+- 🔐 **Authentication Ready** - Mock auth context (ready for NextAuth.js integration)
+- 💳 **Credit System** - Built-in virtual currency system for AI generations
+
+## 🛠 Tech Stack
+
+- **Framework**: [Next.js 16](https://nextjs.org/) (App Router)
+- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/)
+- **UI Components**: [shadcn/ui](https://ui.shadcn.com/) + Custom components
+- **Animations**: [Framer Motion](https://www.framer.com/motion/)
+- **Forms**: React Hook Form + Zod validation
+- **State**: React Query + Context API
+- **Language**: TypeScript
+- **Linting**: [Biome](https://biomejs.dev/)
+- **Package Manager**: pnpm
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 20+
+- pnpm (or npm/yarn/bun)
+
+### Installation
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+# Clone the repository
+git clone <your-repo-url>
+cd ai-photos
+
+# Install dependencies
+pnpm install
+
+# Copy environment variables
+cp .env.example .env.local
+
+# Run development server
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to see the application.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📜 Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm dev          # Start development server
+pnpm build        # Build for production
+pnpm start        # Start production server
+pnpm lint         # Run Biome linter
+pnpm format       # Format code with Biome
+```
 
-## Learn More
+## 🐳 Docker Deployment
 
-To learn more about Next.js, take a look at the following resources:
+Build and run with Docker:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+# Build image
+docker build -t pixelforge .
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Run container
+docker run -p 3000:3000 --env-file .env.local pixelforge
 
-## Deploy on Vercel
+# Or use Docker Compose
+docker-compose up
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed deployment instructions including Coolify, Vercel, and VPS deployments.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📁 Project Structure
+
+```
+/
+├── src/
+│   ├── app/                    # Next.js App Router
+│   │   ├── layout.tsx         # Root layout with providers
+│   │   ├── page.tsx           # Landing page
+│   │   └── globals.css        # Global styles + design system
+│   ├── components/
+│   │   ├── ui/                # shadcn/ui components
+│   │   ├── layout/            # Header, Footer
+│   │   ├── Landing.tsx        # Landing page component
+│   │   ├── BeforeAfterSlider.tsx
+│   │   └── Providers.tsx      # Client-side providers
+│   ├── contexts/
+│   │   └── AuthContext.tsx    # Authentication context
+│   ├── hooks/                 # Custom React hooks
+│   ├── lib/
+│   │   └── utils.ts          # Utility functions
+│   ├── types/
+│   │   └── index.ts          # TypeScript types
+│   └── data/
+│       └── stylePresets.ts   # Style preset data
+├── public/                    # Static assets
+├── docs/                      # Project documentation
+├── Dockerfile                 # Multi-stage Docker build
+├── docker-compose.yml         # Docker Compose config
+└── DEPLOYMENT.md             # Deployment guide
+```
+
+## 🎨 Design System
+
+PixelForge includes a comprehensive design system:
+
+- **Color Palette**: Purple primary with gradient accents
+- **Typography**: Inter font family
+- **Components**: 50+ shadcn/ui components
+- **Animations**: Gradient shifts, glowing buttons, floating elements
+- **Custom Utilities**: Glass effects, gradients, shadows
+- **Dark Mode**: Full dark mode support
+
+## 🔧 Environment Variables
+
+Copy `.env.example` to `.env.local` and configure:
+
+```bash
+# App
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+
+# Database (when integrated)
+# DATABASE_URL=postgresql://...
+
+# Auth (when integrated)
+# NEXTAUTH_SECRET=...
+# NEXTAUTH_URL=...
+
+# AI Services (when integrated)
+# REPLICATE_API_TOKEN=...
+```
+
+See `.env.example` for the complete list.
+
+## 🗺 Roadmap
+
+- [x] Landing page with hero, features, testimonials
+- [x] Responsive header and footer
+- [x] Design system and UI components
+- [x] Docker deployment setup
+- [ ] Authentication (NextAuth.js)
+- [ ] Database integration (Prisma + PostgreSQL)
+- [ ] AI image generation (Replicate API)
+- [ ] User dashboard
+- [ ] Headshot studio page
+- [ ] Gallery and settings pages
+- [ ] Payment integration (Stripe)
+
+## 📚 Documentation
+
+- [Project Specification](./docs/PROJECT_SPECIFICATION.md)
+- [Feature Set](./docs/FEATURE_SET.md)
+- [Technical Architecture](./docs/TECHNICAL_ARCHITECTURE.md)
+- [Deployment Guide](./DEPLOYMENT.md)
+
+## 🤝 Contributing
+
+This is a personal project, but feedback and suggestions are welcome!
+
+## 📄 License
+
+MIT
+
+---
+
+Built with ❤️ using Next.js, Tailwind CSS, and shadcn/ui
